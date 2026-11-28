@@ -1,0 +1,10 @@
+--- hw/xfree86/meson.build.orig
++++ hw/xfree86/meson.build
+@@ -147,7 +147,7 @@
+         c_args: xorg_c_args,
+         install: true,
+         install_dir: get_option('libexecdir'),
+-        install_mode: ['r-sr-xr-x', 0, 0],
++        install_mode: 'rwxr-xr-x',
+     )
+

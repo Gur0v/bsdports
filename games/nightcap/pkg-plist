@@ -1,0 +1,4 @@
+bin/nightcap
+share/applications/io.github.CoderDayton.nightcap.desktop
+share/icons/hicolor/scalable/apps/io.github.CoderDayton.nightcap.svg
+share/nightcap/Nightcap.AppImage

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Pear Desktop
+Comment=Unofficial YouTube Music desktop client
+Exec=pear-desktop %U
+Icon=pear-desktop
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=YouTube Music

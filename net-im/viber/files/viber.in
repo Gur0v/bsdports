@@ -1,0 +1,5 @@
+#!/bin/sh
+cd "%%DATADIR%%" || exit 1
+export QT_QPA_PLATFORM=xcb
+export QTWEBENGINE_DISABLE_SANDBOX=1
+exec "%%DATADIR%%/Viber" "$@"

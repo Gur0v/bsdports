@@ -1,0 +1,11 @@
+[
+{ type: install
+  message: <<EOM
+Nightcap needs an amd64 Linuxulator userland mounted at /compat/linux.
+The AppImage extracts to a temporary directory each time it runs.
+FreeBSD Linuxulator support is experimental. Upstream documents a kernel
+module patch for Roblox error 304; this port does not install that patch.
+See https://github.com/CoderDayton/nightcap/tree/v0.5.4/packaging/freebsd
+EOM
+}
+]

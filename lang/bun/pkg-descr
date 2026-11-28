@@ -1,0 +1,2 @@
+Bun is a JavaScript runtime, package manager, bundler, and test runner.
+This port installs the Linux binary for use with a Linuxulator environment.
