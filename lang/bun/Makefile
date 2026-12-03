@@ -2,8 +2,8 @@ PORTNAME=	bun
 DISTVERSION=	1.4.5
 CATEGORIES=	lang
 MASTER_SITES=	https://github.com/oven-sh/bun/releases/download/bun-v${DISTVERSION}/
-DIST_SUBDIR=	${PORTNAME}-${DISTVERSION}
 DISTFILES=	bun-linux-x64-baseline.zip
+DIST_SUBDIR=	${PORTNAME}-${DISTVERSION}
 
 MAINTAINER=	thuggerthugger1@duck.com
 COMMENT=	Linux version of Bun JavaScript runtime and package manager
@@ -14,6 +14,7 @@ LICENSE=	LGPL20
 ONLY_FOR_ARCHS=	amd64
 
 USES=		zip
+
 NO_BUILD=	yes
 NO_WRKSUBDIR=	yes
 STRIP=

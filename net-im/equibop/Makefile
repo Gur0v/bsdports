@@ -8,11 +8,13 @@ COMMENT=	Alternative Discord client with Equicord
 WWW=		https://github.com/Equicord/Equibop
 
 LICENSE=	GPLv3
+
 ONLY_FOR_ARCHS=	amd64
 
 RUN_DEPENDS=	electron45:devel/electron45
 
 USES=		desktop-file-utils
+
 NO_BUILD=	yes
 NO_ARCH=	yes
 SUB_FILES=	equibop

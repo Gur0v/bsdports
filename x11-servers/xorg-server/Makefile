@@ -16,13 +16,13 @@ USES+=		xlibre-cat:server
 
 OPTIONS_SUB=	YES
 OPTIONS_DEFINE=	UDEV SUID NVIDIA_ABI INPUTTEST SEATD
-OPTIONS_DEFAULT=UDEV SUID INPUTTEST SEATD
+OPTIONS_DEFAULT=	UDEV SUID INPUTTEST SEATD
 
-UDEV_DESC=		Enable udev. (For libinput & autoconfiguration/hotplug)
+UDEV_DESC=	Enable udev. (For libinput & autoconfiguration/hotplug)
 UDEV_MESON_TRUE=	udev udev_kms
 UDEV_LIB_DEPENDS=	libudev.so:devel/libudev-devd
 
-SUID_DESC=		Enable the setuid binary. (For starting X as a normal user)
+SUID_DESC=	Enable the setuid binary. (For starting X as a normal user)
 SUID_MESON_TRUE=	suid_wrapper
 
 OPTIONS_DEFAULT_amd64=	NVIDIA_ABI
@@ -31,10 +31,10 @@ OPTIONS_DEFAULT_i386=	NVIDIA_ABI
 NVIDIA_ABI_DESC=	Rebuild XLibre drivers if switched! Fixes for NVIDIA drivers.
 NVIDIA_ABI_MESON_TRUE=	legacy_nvidia_padding legacy_nvidia_340x
 
-INPUTTEST_DESC=		Build inputtest driver. (For testing and automation)
+INPUTTEST_DESC=	Build inputtest driver. (For testing and automation)
 INPUTTEST_MESON_TRUE=	xf86-input-inputtest
 
-SEATD_DESC=		Build with seatd support. (For running X unprivileged)
+SEATD_DESC=	Build with seatd support. (For running X unprivileged)
 SEATD_MESON_TRUE=	seatd_libseat
 SEATD_LIB_DEPENDS=	libseat.so:sysutils/seatd
 
@@ -52,7 +52,7 @@ USE_XORG+=	pciaccess
 
 USE_GL+=	gbm
 
-.include 	"${.CURDIR}/Makefile.common"
+.include "${.CURDIR}/Makefile.common"
 
 OLDMODULEDIR=	/lib/xorg/modules
 

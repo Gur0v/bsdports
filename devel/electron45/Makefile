@@ -1,5 +1,5 @@
 PORTNAME=	electron45
-DISTVERSION=	45.5.0
+DISTVERSION=	45.6.0
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/tagattie/FreeBSD-Electron/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}-${DISTVERSION}-freebsd15-amd64
@@ -54,20 +54,20 @@ PLIST_FILES=	bin/electron45
 .include <bsd.port.pre.mk>
 
 .if ${OSVERSION} < 1501000 || ${OSVERSION} >= 1600000
-IGNORE=	requires FreeBSD 15.1 or later within the 15.x release series
+IGNORE=		requires FreeBSD 15.1 or later within the 15.x release series
 .endif
 
 .if ${PREFIX} != /usr/local
-IGNORE=	requires PREFIX=/usr/local
+IGNORE=		requires PREFIX=/usr/local
 .endif
-
-post-install:
-	@cd ${STAGEDIR}${PREFIX} && ${FIND} share/electron45 -type f -o -type l | ${SORT} >> ${TMPPLIST}
 
 do-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/share
 	(cd ${WRKSRC}/usr/local/share && ${COPYTREE_SHARE} electron45 ${STAGEDIR}${PREFIX}/share)
 	${CHMOD} 755 ${STAGEDIR}${PREFIX}/share/electron45/electron ${STAGEDIR}${PREFIX}/share/electron45/chromedriver
 	${LN} -s ../share/electron45/electron ${STAGEDIR}${PREFIX}/bin/electron45
+
+post-install:
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} share/electron45 -type f -o -type l | ${SORT} >> ${TMPPLIST}
 
 .include <bsd.port.post.mk>

@@ -10,8 +10,11 @@ COMMENT=	Ente Auth two-factor authenticator for Linux
 WWW=		https://ente.io/auth/
 
 LICENSE=	AGPLv3
+
 ONLY_FOR_ARCHS=	amd64
+
 USES=		desktop-file-utils
+
 NO_BUILD=	yes
 NO_WRKSUBDIR=	yes
 SUB_FILES=	ente-auth

@@ -16,7 +16,9 @@ LICENSE_TEXT=	https://www.viber.com/terms/
 LICENSE_PERMS=	no-dist-mirror no-dist-sell no-pkg-mirror no-pkg-sell auto-accept
 
 ONLY_FOR_ARCHS=	amd64
+
 USES=		desktop-file-utils
+
 NO_BUILD=	yes
 NO_WRKSUBDIR=	yes
 SUB_FILES=	viber

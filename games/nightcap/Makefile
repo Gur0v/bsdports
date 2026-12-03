@@ -1,5 +1,5 @@
 PORTNAME=	nightcap
-DISTVERSION=	0.5.5
+DISTVERSION=	0.5.7
 CATEGORIES=	games linux
 MASTER_SITES=	https://github.com/CoderDayton/nightcap/releases/download/v${DISTVERSION}/
 DISTFILES=	Nightcap-x86_64.AppImage
@@ -11,8 +11,11 @@ COMMENT=	Linux Android compatibility runtime for Roblox
 WWW=		https://github.com/CoderDayton/nightcap
 
 LICENSE=	APACHE20
+
 ONLY_FOR_ARCHS=	amd64
+
 USES=		desktop-file-utils
+
 NO_BUILD=	yes
 NO_WRKSUBDIR=	yes
 SUB_FILES=	nightcap pkg-message

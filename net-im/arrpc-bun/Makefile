@@ -12,6 +12,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 ONLY_FOR_ARCHS=	amd64
+
 RUN_DEPENDS=	bun:lang/bun
 
 NO_BUILD=	yes
@@ -20,14 +21,14 @@ SUB_FILES=	arrpc-bun
 
 PLIST_FILES=	bin/arrpc-bun
 
-post-install:
-	@cd ${STAGEDIR}${PREFIX} && ${FIND} share/arrpc-bun -type f -o -type l | ${SORT} >> ${TMPPLIST}
-
 do-install:
 	@${MKDIR} ${STAGEDIR}${DATADIR}
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} src ${STAGEDIR}${DATADIR})
 	${INSTALL_DATA} ${WRKSRC}/package.json ${WRKSRC}/detectable.json \
 		${WRKSRC}/detectable_fixes.json ${STAGEDIR}${DATADIR}
 	${INSTALL_SCRIPT} ${WRKDIR}/arrpc-bun ${STAGEDIR}${PREFIX}/bin/arrpc-bun
+
+post-install:
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} share/arrpc-bun -type f -o -type l | ${SORT} >> ${TMPPLIST}
 
 .include <bsd.port.mk>

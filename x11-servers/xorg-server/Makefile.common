@@ -4,14 +4,13 @@ DISTINFO_FILE?=	${XMASTERDIR}/distinfo
 
 .include "${XMASTERDIR}/Makefile.version"
 
-
 USES+=		gl compiler:c11 meson pkgconfig tar:xz xorg
 USE_GL+=	gl
 USE_XORG+=	pixman xau xdmcp xfont2 xkbfile xorgproto xshmfence xtrans
 
-OPTIONS_DEFINE+=LIBUNWIND
-OPTIONS_DEFAULT+=LIBUNWIND
-LIBUNWIND_DESC= Enable libunwind. (For better stack traces in case of an error)
+OPTIONS_DEFINE+=	LIBUNWIND
+OPTIONS_DEFAULT+=	LIBUNWIND
+LIBUNWIND_DESC=	Enable libunwind. (For better stack traces in case of an error)
 
 SERVERS=	xorg xnest xephyr xvfb
 SERVERNAME=	xorg
@@ -38,8 +37,8 @@ MESON_ARGS+=	-D${f}=false
 
 FONTPATH_ROOT?=	${LOCALBASE}/share/fonts
 FONTPATHD?=	${PREFIX}/etc/X11/fontpath.d
-DEFAULT_FONTPATH_LIST= \
-	${FONTPATH_ROOT}/misc/	\
+DEFAULT_FONTPATH_LIST=	\
+	${FONTPATH_ROOT}/misc/ \
 	${FONTPATH_ROOT}/TTF/ \
 	${FONTPATH_ROOT}/OTF/ \
 	${FONTPATH_ROOT}/Type1/ \
@@ -47,7 +46,6 @@ DEFAULT_FONTPATH_LIST= \
 	${FONTPATH_ROOT}/75dpi/ \
 	catalogue:${FONTPATHD}
 MESON_ARGS+=	-Ddefault_font_path=${DEFAULT_FONTPATH_LIST:ts,}
-
 
 # Non X server common flags
 .if ${SERVERNAME} != xorg
@@ -61,10 +59,10 @@ PLIST_FILES=	bin/${BINARY_NAME} \
 .endif
 
 .include <bsd.port.pre.mk>
-.if ${OPSYS}==FreeBSD
-AMD64=amd64
+.if ${OPSYS} == FreeBSD
+AMD64=		amd64
 .else
-AMD64=x86_64
+AMD64=		x86_64
 .endif
 
 .if ${PORT_OPTIONS:MLIBUNWIND}

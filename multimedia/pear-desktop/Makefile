@@ -11,9 +11,13 @@ WWW=		https://github.com/pear-devs/pear-desktop
 
 LICENSE=	MIT
 LICENSE_FILE=	${FILESDIR}/LICENSE
+
 ONLY_FOR_ARCHS=	amd64
+
 RUN_DEPENDS=	electron45:devel/electron45
+
 USES=		desktop-file-utils
+
 NO_BUILD=	yes
 NO_WRKSUBDIR=	yes
 SUB_FILES=	pear-desktop
