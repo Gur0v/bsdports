@@ -1,5 +1,6 @@
 PORTNAME=	nightcap
 DISTVERSION=	0.5.7
+PORTREVISION=	1
 CATEGORIES=	games linux
 MASTER_SITES=	https://github.com/CoderDayton/nightcap/releases/download/v${DISTVERSION}/
 DISTFILES=	Nightcap-x86_64.AppImage

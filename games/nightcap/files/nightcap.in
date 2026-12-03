@@ -1,5 +1,5 @@
 #!/bin/sh
-export VK_DRIVER_FILES=/compat/linux/usr/share/vulkan/icd.d/radeon_icd.json
+export VK_DRIVER_FILES=/compat/linux/usr/share/vulkan/icd.d/radeon_icd.x86_64.json
 export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
 export SDL_VIDEO_X11_NET_WM_BYPASS_COMPOSITOR=0
 exec "%%DATADIR%%/Nightcap.AppImage" --appimage-extract-and-run "$@"
